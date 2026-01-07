@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, RotateCcw, Info } from 'lucide-react';
-import journeyMapImage from '@/assets/journey-map.jpg';
+import { RotateCcw, Info, ChevronLeft, ChevronRight, Map } from 'lucide-react';
+import journeyMapImage1 from '@/assets/journey-map.jpg';
+import journeyMapImage2 from '@/assets/journey-map-2.jpg';
 import { journeyDays, JourneyDay } from '@/data/journeyData';
 import { DayMarker } from './DayMarker';
 import { DayModal } from './DayModal';
@@ -9,11 +10,14 @@ import { ProgressBar } from './ProgressBar';
 import { WelcomeScreen } from './WelcomeScreen';
 import { Button } from '@/components/ui/button';
 
+const mapImages = [journeyMapImage1, journeyMapImage2];
+
 export const JourneyMap = () => {
   const [showWelcome, setShowWelcome] = useState(true);
   const [selectedDay, setSelectedDay] = useState<JourneyDay | null>(null);
   const [completedDays, setCompletedDays] = useState<number[]>([]);
   const [showProgress, setShowProgress] = useState(false);
+  const [currentMap, setCurrentMap] = useState<1 | 2>(1);
 
   // Load progress from localStorage
   useEffect(() => {
@@ -57,35 +61,52 @@ export const JourneyMap = () => {
     }
   };
 
+  const currentMapDays = journeyDays.filter(day => day.map === currentMap);
+
   return (
     <div className="relative w-full h-screen overflow-hidden bg-background">
-      {/* Map Image */}
-      <motion.div
-        className="absolute inset-0"
-        initial={{ scale: 1.1, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 0.8 }}
-      >
-        <img
-          src={journeyMapImage}
-          alt="26天靈命成長之旅地圖"
-          className="w-full h-full object-cover"
-        />
-        {/* Overlay for better marker visibility */}
-        <div className="absolute inset-0 bg-background/10" />
-      </motion.div>
+      {/* Map Image with transition */}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={currentMap}
+          className="absolute inset-0"
+          initial={{ opacity: 0, x: currentMap === 1 ? -100 : 100 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={{ opacity: 0, x: currentMap === 1 ? 100 : -100 }}
+          transition={{ duration: 0.5 }}
+        >
+          <img
+            src={mapImages[currentMap - 1]}
+            alt={`26天靈命成長之旅地圖 - 第${currentMap}部分`}
+            className="w-full h-full object-cover"
+          />
+          {/* Overlay for better marker visibility */}
+          <div className="absolute inset-0 bg-background/10" />
+        </motion.div>
+      </AnimatePresence>
 
       {/* Day Markers */}
       <div className="absolute inset-0">
-        {journeyDays.map((day) => (
-          <DayMarker
-            key={day.day}
-            day={day}
-            isCompleted={completedDays.includes(day.day)}
-            isActive={!completedDays.includes(day.day)}
-            onClick={() => handleDayClick(day)}
-          />
-        ))}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentMap}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ delay: 0.3 }}
+            className="absolute inset-0"
+          >
+            {currentMapDays.map((day) => (
+              <DayMarker
+                key={day.day}
+                day={day}
+                isCompleted={completedDays.includes(day.day)}
+                isActive={!completedDays.includes(day.day)}
+                onClick={() => handleDayClick(day)}
+              />
+            ))}
+          </motion.div>
+        </AnimatePresence>
       </div>
 
       {/* Top Bar */}
@@ -122,6 +143,62 @@ export const JourneyMap = () => {
             <RotateCcw className="w-5 h-5" />
           </Button>
         </div>
+      </motion.div>
+
+      {/* Map Navigation */}
+      <motion.div
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 z-40 flex items-center gap-3"
+        initial={{ y: 20, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ delay: 0.6 }}
+      >
+        <Button
+          variant="outline"
+          size="icon"
+          className="rounded-full bg-card/90 backdrop-blur-sm border-0 shadow-card h-12 w-12"
+          onClick={() => setCurrentMap(1)}
+          disabled={currentMap === 1}
+        >
+          <ChevronLeft className="w-6 h-6" />
+        </Button>
+        
+        <div className="bg-card/90 backdrop-blur-sm rounded-2xl px-5 py-3 shadow-card flex items-center gap-3">
+          <Map className="w-5 h-5 text-primary" />
+          <div className="flex gap-2">
+            <button
+              onClick={() => setCurrentMap(1)}
+              className={`w-3 h-3 rounded-full transition-all ${
+                currentMap === 1 
+                  ? 'bg-primary scale-125' 
+                  : 'bg-muted-foreground/30 hover:bg-muted-foreground/50'
+              }`}
+            />
+            <button
+              onClick={() => setCurrentMap(2)}
+              className={`w-3 h-3 rounded-full transition-all ${
+                currentMap === 2 
+                  ? 'bg-primary scale-125' 
+                  : 'bg-muted-foreground/30 hover:bg-muted-foreground/50'
+              }`}
+            />
+          </div>
+          <span className="text-sm font-medium text-card-foreground">
+            地圖 {currentMap}/2
+          </span>
+          <span className="text-xs text-muted-foreground">
+            {currentMap === 1 ? '第1-14天' : '第15-26天'}
+          </span>
+        </div>
+
+        <Button
+          variant="outline"
+          size="icon"
+          className="rounded-full bg-card/90 backdrop-blur-sm border-0 shadow-card h-12 w-12"
+          onClick={() => setCurrentMap(2)}
+          disabled={currentMap === 2}
+        >
+          <ChevronRight className="w-6 h-6" />
+        </Button>
       </motion.div>
 
       {/* Progress Panel */}
