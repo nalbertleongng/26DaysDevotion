@@ -47,38 +47,44 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        sidebar: {
-          DEFAULT: "hsl(var(--sidebar-background))",
-          foreground: "hsl(var(--sidebar-foreground))",
-          primary: "hsl(var(--sidebar-primary))",
-          "primary-foreground": "hsl(var(--sidebar-primary-foreground))",
-          accent: "hsl(var(--sidebar-accent))",
-          "accent-foreground": "hsl(var(--sidebar-accent-foreground))",
-          border: "hsl(var(--sidebar-border))",
-          ring: "hsl(var(--sidebar-ring))",
+        journey: {
+          teal: "hsl(var(--journey-teal))",
+          gold: "hsl(var(--journey-gold))",
+          coral: "hsl(var(--journey-coral))",
+          lavender: "hsl(var(--journey-lavender))",
+          mint: "hsl(var(--journey-mint))",
+          cream: "hsl(var(--journey-cream))",
+        },
+        marker: {
+          active: "hsl(var(--marker-active))",
+          completed: "hsl(var(--marker-completed))",
+          locked: "hsl(var(--marker-locked))",
         },
       },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+        "2xl": "calc(var(--radius) + 8px)",
+        "3xl": "calc(var(--radius) + 16px)",
+      },
+      boxShadow: {
+        warm: "var(--shadow-warm)",
+        glow: "var(--shadow-glow)",
+        card: "var(--shadow-card)",
+      },
+      fontFamily: {
+        display: ["Georgia", "serif"],
+        body: ["system-ui", "sans-serif"],
       },
       keyframes: {
         "accordion-down": {
-          from: {
-            height: "0",
-          },
-          to: {
-            height: "var(--radix-accordion-content-height)",
-          },
+          from: { height: "0" },
+          to: { height: "var(--radix-accordion-content-height)" },
         },
         "accordion-up": {
-          from: {
-            height: "var(--radix-accordion-content-height)",
-          },
-          to: {
-            height: "0",
-          },
+          from: { height: "var(--radix-accordion-content-height)" },
+          to: { height: "0" },
         },
       },
       animation: {

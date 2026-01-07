@@ -1,0 +1,113 @@
+import { motion, AnimatePresence } from 'framer-motion';
+import { X, BookOpen, MapPin, Check, ChevronRight } from 'lucide-react';
+import { JourneyDay, journeyPhases } from '@/data/journeyData';
+import { Button } from '@/components/ui/button';
+
+interface DayModalProps {
+  day: JourneyDay | null;
+  isCompleted: boolean;
+  onClose: () => void;
+  onComplete: () => void;
+}
+
+export const DayModal = ({ day, isCompleted, onClose, onComplete }: DayModalProps) => {
+  if (!day) return null;
+
+  const phase = journeyPhases[day.phase];
+
+  return (
+    <AnimatePresence>
+      <motion.div
+        className="fixed inset-0 bg-foreground/40 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        onClick={onClose}
+      >
+        <motion.div
+          className="bg-card rounded-3xl shadow-card max-w-lg w-full overflow-hidden"
+          initial={{ scale: 0.8, opacity: 0, y: 50 }}
+          animate={{ scale: 1, opacity: 1, y: 0 }}
+          exit={{ scale: 0.8, opacity: 0, y: 50 }}
+          transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+          onClick={(e) => e.stopPropagation()}
+        >
+          {/* Header */}
+          <div className="bg-gradient-to-br from-primary to-secondary p-6 relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-card/10 rounded-full -translate-y-1/2 translate-x-1/2" />
+            <div className="absolute bottom-0 left-0 w-20 h-20 bg-card/10 rounded-full translate-y-1/2 -translate-x-1/2" />
+            
+            <button
+              onClick={onClose}
+              className="absolute top-4 right-4 w-8 h-8 rounded-full bg-card/20 
+                hover:bg-card/40 transition-colors flex items-center justify-center text-card"
+            >
+              <X className="w-5 h-5" />
+            </button>
+            
+            <div className="relative">
+              <span className="inline-block px-3 py-1 bg-card/20 rounded-full text-xs font-body text-card mb-2">
+                {phase.name} · {phase.range}
+              </span>
+              <h2 className="text-2xl md:text-3xl font-display font-bold text-card mb-1">
+                Day {day.day}
+              </h2>
+              <h3 className="text-xl font-display text-card/90">{day.title}</h3>
+            </div>
+          </div>
+
+          {/* Content */}
+          <div className="p-6 space-y-5">
+            <div className="flex items-start gap-3">
+              <div className="w-10 h-10 rounded-xl bg-secondary/50 flex items-center justify-center shrink-0">
+                <MapPin className="w-5 h-5 text-secondary-foreground" />
+              </div>
+              <div>
+                <p className="text-sm text-muted-foreground font-body">景點名稱</p>
+                <p className="font-display text-lg text-card-foreground">{day.location}</p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3">
+              <div className="w-10 h-10 rounded-xl bg-accent/50 flex items-center justify-center shrink-0">
+                <BookOpen className="w-5 h-5 text-accent-foreground" />
+              </div>
+              <div>
+                <p className="text-sm text-muted-foreground font-body">默想經文</p>
+                <p className="font-display text-lg text-card-foreground">{day.scripture}</p>
+              </div>
+            </div>
+
+            <div className="bg-muted rounded-2xl p-4">
+              <p className="text-muted-foreground font-body leading-relaxed">
+                {day.description}
+              </p>
+            </div>
+
+            {/* Action Button */}
+            <Button
+              onClick={onComplete}
+              className={`w-full h-14 rounded-2xl font-display text-lg transition-all
+                ${isCompleted 
+                  ? 'bg-marker-completed hover:bg-marker-completed/90' 
+                  : 'bg-primary hover:bg-primary/90'
+                }`}
+            >
+              {isCompleted ? (
+                <>
+                  <Check className="w-5 h-5 mr-2" />
+                  已完成
+                </>
+              ) : (
+                <>
+                  開始今天的旅程
+                  <ChevronRight className="w-5 h-5 ml-2" />
+                </>
+              )}
+            </Button>
+          </div>
+        </motion.div>
+      </motion.div>
+    </AnimatePresence>
+  );
+};
