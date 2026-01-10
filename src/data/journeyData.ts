@@ -25,8 +25,8 @@ export const journeyDays: JourneyDay[] =
       "description": "讓我們嘗試靈修週期起始的作為 and 靈魂系統與喜樂生命",
       "scripture": "路加福音 10:42",
       "position": {
-        "x": 29.3,
-        "y": 19.4
+        "x": 26.5,
+        "y": 19.5
       },
       "phase": "heart",
       "map": 1
@@ -38,8 +38,8 @@ export const journeyDays: JourneyDay[] =
       "description": "進入溫暖的「愛慕花園」，追尋一切不是因看必須，而是因為愛",
       "scripture": "何西阿書 6:6",
       "position": {
-        "x": 22.9,
-        "y": 38.2
+        "x": 17.3,
+        "y": 36.1
       },
       "phase": "heart",
       "map": 1
@@ -51,8 +51,8 @@ export const journeyDays: JourneyDay[] =
       "description": "用靈修日記記錄神的作為和祝語，讓每一點水滴集成回憶溪谷",
       "scripture": "詩篇 143:5-6",
       "position": {
-        "x": 20.6,
-        "y": 51.9
+        "x": 16.8,
+        "y": 51.7
       },
       "phase": "heart",
       "map": 1
@@ -64,8 +64,8 @@ export const journeyDays: JourneyDay[] =
       "description": "這裡滿溢著甜甜的泉水，不是人尋祂的；而是神早已為人預備",
       "scripture": "約翰一書 4:10",
       "position": {
-        "x": 19.7,
-        "y": 64.9
+        "x": 18.5,
+        "y": 64.8
       },
       "phase": "heart",
       "map": 1
@@ -77,8 +77,8 @@ export const journeyDays: JourneyDay[] =
       "description": "這裡有四條大道通往同一個目的地——愛神",
       "scripture": "馬可福音 12:30",
       "position": {
-        "x": 23.2,
-        "y": 82.7
+        "x": 19.4,
+        "y": 84
       },
       "phase": "heart",
       "map": 1
@@ -90,8 +90,8 @@ export const journeyDays: JourneyDay[] =
       "description": "學習靜聽外在和內在的鋼琴，單單享受與神的同在",
       "scripture": "彼得前書 3:4",
       "position": {
-        "x": 48.1,
-        "y": 87.5
+        "x": 48.4,
+        "y": 88.2
       },
       "phase": "heart",
       "map": 1
@@ -103,8 +103,8 @@ export const journeyDays: JourneyDay[] =
       "description": "在這裡學習對神的愛慕",
       "scripture": "詩篇 42:1-2",
       "position": {
-        "x": 40.4,
-        "y": 55.6
+        "x": 38.1,
+        "y": 55
       },
       "phase": "prayer",
       "map": 1
@@ -129,8 +129,8 @@ export const journeyDays: JourneyDay[] =
       "description": "學習如何在安靜中與天父親密的雙向對話",
       "scripture": "何利來書 33:3",
       "position": {
-        "x": 50.5,
-        "y": 18.9
+        "x": 50.4,
+        "y": 19.3
       },
       "phase": "prayer",
       "map": 1
@@ -142,8 +142,8 @@ export const journeyDays: JourneyDay[] =
       "description": "捕捉靈裡閃過的意念，沿途立「溝通石柱」的對話記錄",
       "scripture": "詩篇 103:8-11",
       "position": {
-        "x": 59.7,
-        "y": 11.8
+        "x": 60,
+        "y": 7.1
       },
       "phase": "prayer",
       "map": 1
@@ -155,8 +155,8 @@ export const journeyDays: JourneyDay[] =
       "description": "參觀神的「應許草楼」，獲得屬於一種自己的話語",
       "scripture": "哥林多後書 1:20",
       "position": {
-        "x": 64.9,
-        "y": 23.7
+        "x": 69.8,
+        "y": 23
       },
       "phase": "prayer",
       "map": 1
@@ -168,8 +168,8 @@ export const journeyDays: JourneyDay[] =
       "description": "進入住國內八星級酒店「聖靈山莊」，體驗三大遊樂設施",
       "scripture": "以弗所書 6:18",
       "position": {
-        "x": 75.6,
-        "y": 38.9
+        "x": 80.2,
+        "y": 31.6
       },
       "phase": "prayer",
       "map": 1
@@ -181,8 +181,8 @@ export const journeyDays: JourneyDay[] =
       "description": "靈禱告不是一時的禱告，讓聖靈帶領每時刻禱告不息的禱告生活",
       "scripture": "以弗所書 6:18",
       "position": {
-        "x": 66.3,
-        "y": 81.3
+        "x": 65.4,
+        "y": 78.9
       },
       "phase": "prayer",
       "map": 1
@@ -194,8 +194,8 @@ export const journeyDays: JourneyDay[] =
       "description": "讓聖靈帶領你遊覽整個園區",
       "scripture": "約翰福音 16:13",
       "position": {
-        "x": 54.7,
-        "y": 68.4
+        "x": 54.4,
+        "y": 67.9
       },
       "phase": "scripture",
       "map": 1
@@ -207,8 +207,8 @@ export const journeyDays: JourneyDay[] =
       "description": "在真理默想長廊中，學習用神的話語深入默想，反覆思想、真誠深究心意",
       "scripture": "約書亞記 1:8",
       "position": {
-        "x": 51.4,
-        "y": 26.2
+        "x": 50.2,
+        "y": 26.5
       },
       "phase": "scripture",
       "map": 2
@@ -220,8 +220,8 @@ export const journeyDays: JourneyDay[] =
       "description": "在優美的詩篇公園裡，用詩章把神的話語變成音樂存在心裡",
       "scripture": "歌羅西書 3:16",
       "position": {
-        "x": 33.3,
-        "y": 25.2
+        "x": 33.8,
+        "y": 24.6
       },
       "phase": "scripture",
       "map": 2
@@ -285,8 +285,8 @@ export const journeyDays: JourneyDay[] =
       "description": "每聽「八點半」進深操練，在教會中與弟兄姊妹一起追求成長",
       "scripture": "使徒行傳 2:42",
       "position": {
-        "x": 30.6,
-        "y": 86.5
+        "x": 26.6,
+        "y": 85.9
       },
       "phase": "life",
       "map": 2
@@ -311,8 +311,8 @@ export const journeyDays: JourneyDay[] =
       "description": "來到頌讚瀑布前用「讚美的門」進入神的同在，如瀑布不止息湧流",
       "scripture": "詩篇 63:3-4",
       "position": {
-        "x": 75.1,
-        "y": 34.9
+        "x": 83.4,
+        "y": 34.4
       },
       "phase": "life",
       "map": 2
@@ -324,8 +324,8 @@ export const journeyDays: JourneyDay[] =
       "description": "歡迎投入大自然，遠離神的創造——天空、飛鳥、野花、鳥鶚等，經歷神在萬有中",
       "scripture": "詩篇 19:1",
       "position": {
-        "x": 78.6,
-        "y": 69.4
+        "x": 83.8,
+        "y": 69.3
       },
       "phase": "life",
       "map": 2
@@ -337,8 +337,8 @@ export const journeyDays: JourneyDay[] =
       "description": "學習聰明的童女預備好油，在每一天的生活中持續與聖靈的關係預備迎接新郎",
       "scripture": "馬太福音 25:4",
       "position": {
-        "x": 66.5,
-        "y": 66.4
+        "x": 73,
+        "y": 68.1
       },
       "phase": "life",
       "map": 2
@@ -350,8 +350,8 @@ export const journeyDays: JourneyDay[] =
       "description": "朝聖路不是一次性，所以旅程不是結束，而是化為生活常態，在每個處境下與神對話的相遇",
       "scripture": "詩篇 84:5-7",
       "position": {
-        "x": 53.9,
-        "y": 65.6
+        "x": 61,
+        "y": 69
       },
       "phase": "life",
       "map": 2
