@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { RotateCcw, Info, ChevronLeft, ChevronRight, Map, Crosshair } from 'lucide-react';
+import { RotateCcw, Info, ChevronLeft, ChevronRight, Map, Crosshair, Code } from 'lucide-react';
 import journeyMapImage1 from '@/assets/journey-map.jpg';
 import journeyMapImage2 from '@/assets/journey-map-2.jpg';
 import { journeyDays, JourneyDay } from '@/data/journeyData';
@@ -20,7 +20,13 @@ export const JourneyMap = () => {
   const [showProgress, setShowProgress] = useState(false);
   const [currentMap, setCurrentMap] = useState<1 | 2>(1);
   const [isDebugMode, setIsDebugMode] = useState(false);
+  const [localDays, setLocalDays] = useState<JourneyDay[]>(journeyDays);
   const mapContainerRef = useRef<HTMLDivElement>(null);
+
+  // Sync localDays with journeyDays if the data file changes (HMR support)
+  useEffect(() => {
+    setLocalDays(journeyDays);
+  }, [journeyDays]);
 
   // Load progress from localStorage
   useEffect(() => {
@@ -87,14 +93,27 @@ export const JourneyMap = () => {
     });
   };
 
-  const currentMapDays = journeyDays.filter(day => day.map === currentMap);
+  const handleMarkerDragEnd = (dayId: number, x: number, y: number) => {
+    setLocalDays(prev => prev.map(d =>
+      d.day === dayId ? { ...d, position: { x, y } } : d
+    ));
+
+    const coordinateString = `x: ${x}, y: ${y}`;
+    navigator.clipboard.writeText(coordinateString);
+    toast.success(`Day ${dayId} moved to ${coordinateString}`, {
+      description: "New position copied to clipboard",
+      duration: 3000,
+    });
+  };
+
+  const currentMapDays = localDays.filter(day => day.map === currentMap);
 
   return (
     <div className="relative w-full h-screen overflow-auto bg-background scrollbar-hide">
       {/* Scrollable Map Content */}
       <div
         ref={mapContainerRef}
-        className="relative min-w-[1240px] w-full aspect-video mx-auto overflow-hidden"
+        className="relative min-w-[1240px] w-full aspect-video mx-auto overflow-hidden map-content-container"
         style={{ height: 'max-content', minHeight: '100vh' }}
       >
         {/* Map Image Layer */}
@@ -137,6 +156,8 @@ export const JourneyMap = () => {
                     isCompleted={completedDays.includes(day.day)}
                     isActive={!completedDays.includes(day.day)}
                     onClick={() => handleDayClick(day)}
+                    isDraggable={isDebugMode}
+                    onDragEnd={handleMarkerDragEnd}
                   />
                 </div>
               ))}
@@ -173,6 +194,24 @@ export const JourneyMap = () => {
           >
             <Crosshair className="w-5 h-5" />
           </Button>
+          {isDebugMode && (
+            <Button
+              variant="outline"
+              size="icon"
+              className="rounded-xl bg-card/90 backdrop-blur-sm border-0 shadow-card text-primary"
+              onClick={() => {
+                const json = JSON.stringify(localDays, null, 2);
+                navigator.clipboard.writeText(json);
+                toast.success("所有座標已匯出！", {
+                  description: "整段 JSON 已複製到剪貼簿，請貼到 journeyData.ts 的 journeyDays 中。",
+                  duration: 5000,
+                });
+              }}
+              title="Copy All JSON"
+            >
+              <Code className="w-5 h-5" />
+            </Button>
+          )}
           <Button
             variant="outline"
             size="icon"
