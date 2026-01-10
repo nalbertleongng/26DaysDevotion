@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { RotateCcw, Info, ChevronLeft, ChevronRight, Map } from 'lucide-react';
+import { RotateCcw, Info, ChevronLeft, ChevronRight, Map, Crosshair } from 'lucide-react';
 import journeyMapImage1 from '@/assets/journey-map.jpg';
 import journeyMapImage2 from '@/assets/journey-map-2.jpg';
 import { journeyDays, JourneyDay } from '@/data/journeyData';
@@ -9,6 +9,7 @@ import { DayModal } from './DayModal';
 import { ProgressBar } from './ProgressBar';
 import { WelcomeScreen } from './WelcomeScreen';
 import { Button } from '@/components/ui/button';
+import { toast } from 'sonner';
 
 const mapImages = [journeyMapImage1, journeyMapImage2];
 
@@ -18,6 +19,8 @@ export const JourneyMap = () => {
   const [completedDays, setCompletedDays] = useState<number[]>([]);
   const [showProgress, setShowProgress] = useState(false);
   const [currentMap, setCurrentMap] = useState<1 | 2>(1);
+  const [isDebugMode, setIsDebugMode] = useState(false);
+  const mapContainerRef = useRef<HTMLDivElement>(null);
 
   // Load progress from localStorage
   useEffect(() => {
@@ -44,6 +47,7 @@ export const JourneyMap = () => {
   };
 
   const handleDayClick = (day: JourneyDay) => {
+    if (isDebugMode) return;
     setSelectedDay(day);
   };
 
@@ -61,63 +65,93 @@ export const JourneyMap = () => {
     }
   };
 
+  const handleMapClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!isDebugMode) return;
+
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = Math.round(((e.clientX - rect.left) / rect.width) * 1000) / 10;
+    const y = Math.round(((e.clientY - rect.top) / rect.height) * 1000) / 10;
+
+    const coordinateString = `x: ${x}, y: ${y}`;
+
+    // Copy to clipboard
+    navigator.clipboard.writeText(coordinateString);
+
+    toast.success(`Coordinates copied: ${coordinateString}`, {
+      description: "Paste these into journeyData.ts",
+      duration: 3000,
+    });
+  };
+
   const currentMapDays = journeyDays.filter(day => day.map === currentMap);
 
   return (
-    <div className="relative w-full h-screen overflow-hidden bg-background">
-      {/* Map Image with transition */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={currentMap}
-          className="absolute inset-0"
-          initial={{ opacity: 0, x: currentMap === 1 ? -100 : 100 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: currentMap === 1 ? 100 : -100 }}
-          transition={{ duration: 0.5 }}
-        >
-          <img
-            src={mapImages[currentMap - 1]}
-            alt={`26天靈命成長之旅地圖 - 第${currentMap}部分`}
-            className="w-full h-full object-cover"
-          />
-          {/* Overlay for better marker visibility */}
-          <div className="absolute inset-0 bg-background/10" />
-        </motion.div>
-      </AnimatePresence>
-
-      {/* Day Markers */}
-      <div className="absolute inset-0">
+    <div className="relative w-full h-screen overflow-auto bg-background scrollbar-hide">
+      {/* Scrollable Map Content */}
+      <div
+        ref={mapContainerRef}
+        className="relative min-w-[1240px] w-full aspect-video mx-auto overflow-hidden"
+        style={{ height: 'max-content', minHeight: '100vh' }}
+      >
+        {/* Map Image Layer */}
         <AnimatePresence mode="wait">
           <motion.div
             key={currentMap}
+            className="absolute inset-0"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ delay: 0.3 }}
-            className="absolute inset-0"
+            transition={{ duration: 0.5 }}
+            onClick={handleMapClick}
+            style={{ cursor: isDebugMode ? 'crosshair' : 'default' }}
           >
-            {currentMapDays.map((day) => (
-              <DayMarker
-                key={day.day}
-                day={day}
-                isCompleted={completedDays.includes(day.day)}
-                isActive={!completedDays.includes(day.day)}
-                onClick={() => handleDayClick(day)}
-              />
-            ))}
+            <img
+              src={mapImages[currentMap - 1]}
+              alt={`26天靈命成長之旅地圖 - 第${currentMap}部分`}
+              className="w-full h-full object-contain bg-background"
+            />
+            {/* Overlay for better marker visibility */}
+            <div className="absolute inset-0 bg-background/5 pointer-events-none" />
           </motion.div>
         </AnimatePresence>
+
+        {/* Day Markers Layer */}
+        <div className="absolute inset-0 pointer-events-none">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={currentMap}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ delay: 0.3 }}
+              className="absolute inset-0"
+            >
+              {currentMapDays.map((day) => (
+                <div key={day.day} className="pointer-events-auto">
+                  <DayMarker
+                    day={day}
+                    isCompleted={completedDays.includes(day.day)}
+                    isActive={!completedDays.includes(day.day)}
+                    onClick={() => handleDayClick(day)}
+                  />
+                </div>
+              ))}
+            </motion.div>
+          </AnimatePresence>
+        </div>
       </div>
 
-      {/* Top Bar */}
+      {/* FIXED UI OVERLAYS */}
+
+      {/* Top Bar - Fixed to Screen */}
       <motion.div
-        className="absolute top-4 left-4 right-4 flex justify-between items-start z-40"
+        className="fixed top-4 left-4 right-4 flex justify-between items-start z-40 pointer-events-none"
         initial={{ y: -20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.5 }}
       >
         {/* Title Badge */}
-        <div className="bg-card/90 backdrop-blur-sm rounded-2xl px-4 py-2 shadow-card">
+        <div className="bg-card/90 backdrop-blur-sm rounded-2xl px-4 py-2 shadow-card pointer-events-auto">
           <h1 className="font-display font-bold text-lg text-card-foreground">
             與神一對一
           </h1>
@@ -125,7 +159,16 @@ export const JourneyMap = () => {
         </div>
 
         {/* Controls */}
-        <div className="flex gap-2">
+        <div className="flex gap-2 pointer-events-auto">
+          <Button
+            variant={isDebugMode ? "default" : "outline"}
+            size="icon"
+            className={`rounded-xl backdrop-blur-sm shadow-card ${isDebugMode ? 'bg-primary text-primary-foreground' : 'bg-card/90 border-0'}`}
+            onClick={() => setIsDebugMode(!isDebugMode)}
+            title="Toggle Debug Mode"
+          >
+            <Crosshair className="w-5 h-5" />
+          </Button>
           <Button
             variant="outline"
             size="icon"
@@ -145,9 +188,9 @@ export const JourneyMap = () => {
         </div>
       </motion.div>
 
-      {/* Map Navigation */}
+      {/* Map Navigation - Fixed to Screen */}
       <motion.div
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 z-40 flex items-center gap-3"
+        className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 flex items-center gap-3 pointer-events-none"
         initial={{ y: 20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.6 }}
@@ -155,31 +198,29 @@ export const JourneyMap = () => {
         <Button
           variant="outline"
           size="icon"
-          className="rounded-full bg-card/90 backdrop-blur-sm border-0 shadow-card h-12 w-12"
+          className="rounded-full bg-card/90 backdrop-blur-sm border-0 shadow-card h-12 w-12 pointer-events-auto"
           onClick={() => setCurrentMap(1)}
           disabled={currentMap === 1}
         >
           <ChevronLeft className="w-6 h-6" />
         </Button>
-        
-        <div className="bg-card/90 backdrop-blur-sm rounded-2xl px-5 py-3 shadow-card flex items-center gap-3">
+
+        <div className="bg-card/90 backdrop-blur-sm rounded-2xl px-5 py-3 shadow-card flex items-center gap-3 pointer-events-auto">
           <Map className="w-5 h-5 text-primary" />
           <div className="flex gap-2">
             <button
               onClick={() => setCurrentMap(1)}
-              className={`w-3 h-3 rounded-full transition-all ${
-                currentMap === 1 
-                  ? 'bg-primary scale-125' 
-                  : 'bg-muted-foreground/30 hover:bg-muted-foreground/50'
-              }`}
+              className={`w-3 h-3 rounded-full transition-all ${currentMap === 1
+                ? 'bg-primary scale-125'
+                : 'bg-muted-foreground/30 hover:bg-muted-foreground/50'
+                }`}
             />
             <button
               onClick={() => setCurrentMap(2)}
-              className={`w-3 h-3 rounded-full transition-all ${
-                currentMap === 2 
-                  ? 'bg-primary scale-125' 
-                  : 'bg-muted-foreground/30 hover:bg-muted-foreground/50'
-              }`}
+              className={`w-3 h-3 rounded-full transition-all ${currentMap === 2
+                ? 'bg-primary scale-125'
+                : 'bg-muted-foreground/30 hover:bg-muted-foreground/50'
+                }`}
             />
           </div>
           <span className="text-sm font-medium text-card-foreground">
@@ -193,7 +234,7 @@ export const JourneyMap = () => {
         <Button
           variant="outline"
           size="icon"
-          className="rounded-full bg-card/90 backdrop-blur-sm border-0 shadow-card h-12 w-12"
+          className="rounded-full bg-card/90 backdrop-blur-sm border-0 shadow-card h-12 w-12 pointer-events-auto"
           onClick={() => setCurrentMap(2)}
           disabled={currentMap === 2}
         >
@@ -205,7 +246,7 @@ export const JourneyMap = () => {
       <AnimatePresence>
         {showProgress && (
           <motion.div
-            className="absolute top-20 right-4 w-64 z-40"
+            className="fixed top-20 right-4 w-64 z-50 pointer-events-auto"
             initial={{ x: 100, opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: 100, opacity: 0 }}

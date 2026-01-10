@@ -1,5 +1,6 @@
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, BookOpen, MapPin, Check, ChevronRight } from 'lucide-react';
+import { X, BookOpen, MapPin, Check, ChevronRight, PenTool } from 'lucide-react';
 import { JourneyDay, journeyPhases } from '@/data/journeyData';
 import { Button } from '@/components/ui/button';
 
@@ -11,6 +12,32 @@ interface DayModalProps {
 }
 
 export const DayModal = ({ day, isCompleted, onClose, onComplete }: DayModalProps) => {
+  const [note, setNote] = useState('');
+
+  useEffect(() => {
+    if (day) {
+      const savedNotes = localStorage.getItem('journeyNotes');
+      if (savedNotes) {
+        const notes = JSON.parse(savedNotes);
+        setNote(notes[day.day] || '');
+      } else {
+        setNote('');
+      }
+    }
+  }, [day]);
+
+  const handleNoteChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+    const newNote = e.target.value;
+    setNote(newNote);
+
+    if (day) {
+      const savedNotes = localStorage.getItem('journeyNotes');
+      const notes = savedNotes ? JSON.parse(savedNotes) : {};
+      notes[day.day] = newNote;
+      localStorage.setItem('journeyNotes', JSON.stringify(notes));
+    }
+  };
+
   if (!day) return null;
 
   const phase = journeyPhases[day.phase];
@@ -36,7 +63,7 @@ export const DayModal = ({ day, isCompleted, onClose, onComplete }: DayModalProp
           <div className="bg-gradient-to-br from-primary to-secondary p-6 relative overflow-hidden">
             <div className="absolute top-0 right-0 w-32 h-32 bg-card/10 rounded-full -translate-y-1/2 translate-x-1/2" />
             <div className="absolute bottom-0 left-0 w-20 h-20 bg-card/10 rounded-full translate-y-1/2 -translate-x-1/2" />
-            
+
             <button
               onClick={onClose}
               className="absolute top-4 right-4 w-8 h-8 rounded-full bg-card/20 
@@ -44,7 +71,7 @@ export const DayModal = ({ day, isCompleted, onClose, onComplete }: DayModalProp
             >
               <X className="w-5 h-5" />
             </button>
-            
+
             <div className="relative">
               <span className="inline-block px-3 py-1 bg-card/20 rounded-full text-xs font-body text-card mb-2">
                 {phase.name} · {phase.range}
@@ -84,12 +111,27 @@ export const DayModal = ({ day, isCompleted, onClose, onComplete }: DayModalProp
               </p>
             </div>
 
+            <div className="flex items-start gap-3">
+              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                <PenTool className="w-5 h-5 text-primary" />
+              </div>
+              <div className="w-full">
+                <p className="text-sm text-muted-foreground font-body mb-2">靈修筆記</p>
+                <textarea
+                  value={note}
+                  onChange={handleNoteChange}
+                  placeholder="在這裡記錄你的領受..."
+                  className="w-full h-32 p-3 rounded-xl border border-input bg-transparent resize-none focus:outline-none focus:ring-2 focus:ring-ring font-body text-card-foreground"
+                />
+              </div>
+            </div>
+
             {/* Action Button */}
             <Button
               onClick={onComplete}
               className={`w-full h-14 rounded-2xl font-display text-lg transition-all
-                ${isCompleted 
-                  ? 'bg-marker-completed hover:bg-marker-completed/90' 
+                ${isCompleted
+                  ? 'bg-marker-completed hover:bg-marker-completed/90'
                   : 'bg-primary hover:bg-primary/90'
                 }`}
             >
