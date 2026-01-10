@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, BookOpen, MapPin, Check, ChevronRight, PenTool } from 'lucide-react';
+import { X, BookOpen, MapPin, Check, ChevronRight, PenTool, RotateCcw } from 'lucide-react';
 import { JourneyDay, journeyPhases } from '@/data/journeyData';
 import { Button } from '@/components/ui/button';
 
@@ -137,13 +137,13 @@ export const DayModal = ({ day, isCompleted, onClose, onComplete }: DayModalProp
             >
               {isCompleted ? (
                 <>
-                  <Check className="w-5 h-5 mr-2" />
-                  已完成
+                  <RotateCcw className="w-5 h-5 mr-2" />
+                  取消完成
                 </>
               ) : (
                 <>
-                  開始今天的旅程
-                  <ChevronRight className="w-5 h-5 ml-2" />
+                  標記為完成
+                  <Check className="w-5 h-5 ml-2" />
                 </>
               )}
             </Button>

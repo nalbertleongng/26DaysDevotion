@@ -52,10 +52,14 @@ export const JourneyMap = () => {
   };
 
   const handleComplete = () => {
-    if (selectedDay && !completedDays.includes(selectedDay.day)) {
-      setCompletedDays([...completedDays, selectedDay.day]);
+    if (selectedDay) {
+      if (completedDays.includes(selectedDay.day)) {
+        setCompletedDays(completedDays.filter(d => d !== selectedDay.day));
+      } else {
+        setCompletedDays([...completedDays, selectedDay.day]);
+      }
+      setSelectedDay(null);
     }
-    setSelectedDay(null);
   };
 
   const handleReset = () => {
