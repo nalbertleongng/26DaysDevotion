@@ -13,6 +13,7 @@ interface DayModalProps {
 
 export const DayModal = ({ day, isCompleted, onClose, onComplete }: DayModalProps) => {
   const [note, setNote] = useState('');
+  const [isFocused, setIsFocused] = useState(false);
 
   useEffect(() => {
     if (day) {
@@ -117,11 +118,15 @@ export const DayModal = ({ day, isCompleted, onClose, onComplete }: DayModalProp
               </div>
               <div className="w-full">
                 <p className="text-sm text-muted-foreground font-body mb-2">靈修筆記</p>
-                <textarea
+                <motion.textarea
                   value={note}
                   onChange={handleNoteChange}
+                  onFocus={() => setIsFocused(true)}
+                  onBlur={() => setIsFocused(false)}
+                  animate={{ height: isFocused ? '16rem' : '8rem' }}
+                  transition={{ type: 'spring', stiffness: 300, damping: 30 }}
                   placeholder="在這裡記錄你的領受..."
-                  className="w-full h-32 p-3 rounded-xl border border-input bg-transparent resize-none focus:outline-none focus:ring-2 focus:ring-ring font-body text-card-foreground"
+                  className="w-full p-3 rounded-xl border border-input bg-transparent resize-none focus:outline-none focus:ring-2 focus:ring-ring font-body text-card-foreground"
                 />
               </div>
             </div>
