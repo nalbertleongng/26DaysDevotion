@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Info, ChevronLeft, ChevronRight, Map } from 'lucide-react';
+import { Info, ChevronLeft, ChevronRight, Map, Archive } from 'lucide-react';
 import journeyMapImage1 from '@/assets/journey-map.jpg';
 import journeyMapImage2 from '@/assets/journey-map-2.jpg';
 import { journeyDays, JourneyDay } from '@/data/journeyData';
@@ -10,8 +10,15 @@ import { ProgressBar } from './ProgressBar';
 import { WelcomeScreen } from './WelcomeScreen';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
+import { BackgroundMusic } from './BackgroundMusic';
+
+import { treasures, Treasure } from '@/data/treasureData';
+import { TreasureMarker } from './TreasureMarker';
+import { TreasureModal } from './TreasureModal';
+import { TreasureChestModal } from './TreasureChestModal';
 
 const mapImages = [journeyMapImage1, journeyMapImage2];
+
 
 export const JourneyMap = () => {
   const [showWelcome, setShowWelcome] = useState(true);
@@ -20,7 +27,11 @@ export const JourneyMap = () => {
   const [showProgress, setShowProgress] = useState(false);
   const [currentMap, setCurrentMap] = useState<1 | 2>(1);
   const [localDays, setLocalDays] = useState<JourneyDay[]>(journeyDays);
+  const [foundTreasures, setFoundTreasures] = useState<string[]>([]);
+  const [selectedTreasure, setSelectedTreasure] = useState<Treasure | null>(null);
+  const [showTreasureChest, setShowTreasureChest] = useState(false);
   const mapContainerRef = useRef<HTMLDivElement>(null);
+
 
   // Sync localDays with journeyDays if the data file changes (HMR support)
   useEffect(() => {
@@ -37,7 +48,14 @@ export const JourneyMap = () => {
     if (hasVisited) {
       setShowWelcome(false);
     }
+
+    // Load found treasures
+    const savedTreasures = localStorage.getItem('foundTreasures');
+    if (savedTreasures) {
+      setFoundTreasures(JSON.parse(savedTreasures));
+    }
   }, []);
+
 
   // Save progress to localStorage
   useEffect(() => {
@@ -66,9 +84,21 @@ export const JourneyMap = () => {
     }
   };
 
+  const handleTreasureClick = (treasure: Treasure) => {
+    setSelectedTreasure(treasure);
+    if (!foundTreasures.includes(treasure.id)) {
+      const newFound = [...foundTreasures, treasure.id];
+      setFoundTreasures(newFound);
+      localStorage.setItem('foundTreasures', JSON.stringify(newFound));
+    }
+  };
+
+
 
 
   const currentMapDays = localDays.filter(day => day.map === currentMap);
+  const currentMapTreasures = treasures.filter(t => t.map === currentMap);
+
 
   return (
     <div className="relative w-full h-screen overflow-auto bg-background scrollbar-hide">
@@ -119,6 +149,18 @@ export const JourneyMap = () => {
                   />
                 </div>
               ))}
+
+              {/* Treasure Markers */}
+              {currentMapTreasures.map((treasure) => (
+                <div key={treasure.id} className="pointer-events-auto">
+                  <TreasureMarker
+                    treasure={treasure}
+                    isFound={foundTreasures.includes(treasure.id)}
+                    onClick={() => handleTreasureClick(treasure)}
+                  />
+                </div>
+              ))}
+
             </motion.div>
           </AnimatePresence>
         </div>
@@ -147,10 +189,19 @@ export const JourneyMap = () => {
             variant="outline"
             size="icon"
             className="rounded-xl bg-card/90 backdrop-blur-sm border-0 shadow-card"
+            onClick={() => setShowTreasureChest(true)}
+          >
+            <Archive className="w-5 h-5" />
+          </Button>
+          <Button
+            variant="outline"
+            size="icon"
+            className="rounded-xl bg-card/90 backdrop-blur-sm border-0 shadow-card"
             onClick={() => setShowProgress(!showProgress)}
           >
             <Info className="w-5 h-5" />
           </Button>
+          <BackgroundMusic />
         </div>
       </motion.div>
 
@@ -238,6 +289,21 @@ export const JourneyMap = () => {
           />
         )}
       </AnimatePresence>
+
+      {/* Treasure Modal */}
+      <TreasureModal
+        treasure={selectedTreasure}
+        onClose={() => setSelectedTreasure(null)}
+      />
+
+      {/* Treasure Chest (Collection) Modal */}
+      <TreasureChestModal
+        isOpen={showTreasureChest}
+        onClose={() => setShowTreasureChest(false)}
+        foundTreasures={foundTreasures}
+        allTreasures={treasures}
+      />
     </div>
+
   );
 };
