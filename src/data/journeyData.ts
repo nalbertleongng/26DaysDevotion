@@ -44,7 +44,8 @@ export const journeyDays: JourneyDay[] =
         "y": 36.1
       },
       "phase": "heart",
-      "map": 1
+      "map": 1,
+      "youtubeVideoId": "dQw4w9WgXcQ"
     },
     {
       "day": 3,
@@ -57,7 +58,8 @@ export const journeyDays: JourneyDay[] =
         "y": 51.7
       },
       "phase": "heart",
-      "map": 1
+      "map": 1,
+      "youtubeVideoId": "dQw4w9WgXcQ"
     },
     {
       "day": 4,
@@ -70,7 +72,8 @@ export const journeyDays: JourneyDay[] =
         "y": 64.8
       },
       "phase": "heart",
-      "map": 1
+      "map": 1,
+      "youtubeVideoId": "dQw4w9WgXcQ"
     },
     {
       "day": 5,
@@ -83,7 +86,8 @@ export const journeyDays: JourneyDay[] =
         "y": 84
       },
       "phase": "heart",
-      "map": 1
+      "map": 1,
+      "youtubeVideoId": ""
     },
     {
       "day": 6,
@@ -96,7 +100,8 @@ export const journeyDays: JourneyDay[] =
         "y": 88.2
       },
       "phase": "heart",
-      "map": 1
+      "map": 1,
+      "youtubeVideoId": "dQw4w9WgXcQ"
     },
     {
       "day": 7,
@@ -109,7 +114,8 @@ export const journeyDays: JourneyDay[] =
         "y": 55
       },
       "phase": "prayer",
-      "map": 1
+      "map": 1,
+      "youtubeVideoId": ""
     },
     {
       "day": 8,
@@ -122,7 +128,8 @@ export const journeyDays: JourneyDay[] =
         "y": 36.4
       },
       "phase": "prayer",
-      "map": 1
+      "map": 1,
+      "youtubeVideoId": "dQw4w9WgXcQ"
     },
     {
       "day": 9,
@@ -135,7 +142,8 @@ export const journeyDays: JourneyDay[] =
         "y": 19.3
       },
       "phase": "prayer",
-      "map": 1
+      "map": 1,
+      "youtubeVideoId": ""
     },
     {
       "day": 10,
@@ -148,7 +156,8 @@ export const journeyDays: JourneyDay[] =
         "y": 7.1
       },
       "phase": "prayer",
-      "map": 1
+      "map": 1,
+      "youtubeVideoId": ""
     },
     {
       "day": 11,
@@ -161,7 +170,8 @@ export const journeyDays: JourneyDay[] =
         "y": 23
       },
       "phase": "prayer",
-      "map": 1
+      "map": 1,
+      "youtubeVideoId": ""
     },
     {
       "day": 12,
@@ -174,7 +184,8 @@ export const journeyDays: JourneyDay[] =
         "y": 31.6
       },
       "phase": "prayer",
-      "map": 1
+      "map": 1,
+      "youtubeVideoId": "dQw4w9WgXcQ"
     },
     {
       "day": 13,
@@ -187,7 +198,8 @@ export const journeyDays: JourneyDay[] =
         "y": 78.9
       },
       "phase": "prayer",
-      "map": 1
+      "map": 1,
+      "youtubeVideoId": ""
     },
     {
       "day": 14,
@@ -200,7 +212,8 @@ export const journeyDays: JourneyDay[] =
         "y": 67.9
       },
       "phase": "scripture",
-      "map": 1
+      "map": 1,
+      "youtubeVideoId": ""
     },
     {
       "day": 15,
@@ -213,7 +226,8 @@ export const journeyDays: JourneyDay[] =
         "y": 26.5
       },
       "phase": "scripture",
-      "map": 2
+      "map": 2,
+      "youtubeVideoId": ""
     },
     {
       "day": 16,
@@ -226,7 +240,8 @@ export const journeyDays: JourneyDay[] =
         "y": 24.6
       },
       "phase": "scripture",
-      "map": 2
+      "map": 2,
+      "youtubeVideoId": ""
     },
     {
       "day": 17,
@@ -239,7 +254,8 @@ export const journeyDays: JourneyDay[] =
         "y": 29.8
       },
       "phase": "scripture",
-      "map": 2
+      "map": 2,
+      "youtubeVideoId": ""
     },
     {
       "day": 18,
@@ -252,7 +268,8 @@ export const journeyDays: JourneyDay[] =
         "y": 40.4
       },
       "phase": "scripture",
-      "map": 2
+      "map": 2,
+      "youtubeVideoId": ""
     },
     {
       "day": 19,
@@ -265,7 +282,8 @@ export const journeyDays: JourneyDay[] =
         "y": 57.1
       },
       "phase": "scripture",
-      "map": 2
+      "map": 2,
+      "youtubeVideoId": ""
     },
     {
       "day": 20,
@@ -278,7 +296,8 @@ export const journeyDays: JourneyDay[] =
         "y": 73.1
       },
       "phase": "scripture",
-      "map": 2
+      "map": 2,
+      "youtubeVideoId": ""
     },
     {
       "day": 21,
@@ -291,7 +310,8 @@ export const journeyDays: JourneyDay[] =
         "y": 85.9
       },
       "phase": "life",
-      "map": 2
+      "map": 2,
+      "youtubeVideoId": ""
     },
     {
       "day": 22,
@@ -304,7 +324,8 @@ export const journeyDays: JourneyDay[] =
         "y": 18.3
       },
       "phase": "life",
-      "map": 2
+      "map": 2,
+      "youtubeVideoId": ""
     },
     {
       "day": 23,
@@ -317,7 +338,8 @@ export const journeyDays: JourneyDay[] =
         "y": 34.4
       },
       "phase": "life",
-      "map": 2
+      "map": 2,
+      "youtubeVideoId": ""
     },
     {
       "day": 24,
@@ -330,7 +352,8 @@ export const journeyDays: JourneyDay[] =
         "y": 69.3
       },
       "phase": "life",
-      "map": 2
+      "map": 2,
+      "youtubeVideoId": ""
     },
     {
       "day": 25,
@@ -343,7 +366,8 @@ export const journeyDays: JourneyDay[] =
         "y": 68.1
       },
       "phase": "life",
-      "map": 2
+      "map": 2,
+      "youtubeVideoId": ""
     },
     {
       "day": 26,
