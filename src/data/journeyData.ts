@@ -7,6 +7,7 @@ export interface JourneyDay {
   position: { x: number; y: number };
   phase: 'heart' | 'prayer' | 'scripture' | 'life';
   map: 1 | 2;
+  youtubeVideoId?: string;
 }
 
 export const journeyPhases = {
@@ -29,7 +30,8 @@ export const journeyDays: JourneyDay[] =
         "y": 19.5
       },
       "phase": "heart",
-      "map": 1
+      "map": 1,
+      "youtubeVideoId": "dQw4w9WgXcQ"
     },
     {
       "day": 2,

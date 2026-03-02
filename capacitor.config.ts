@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.albertleong.pictureplaytime',
-  appName: 'Picture Playtime',
+  appName: '26DaysDevotion',
   webDir: 'dist',
   ios: {
     contentInset: 'automatic'

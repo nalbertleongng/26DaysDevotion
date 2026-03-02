@@ -84,6 +84,22 @@ export const DayModal = ({ day, isCompleted, onClose, onComplete }: DayModalProp
             </div>
           </div>
 
+          {/* Video Section */}
+          {day.youtubeVideoId && (
+            <div className="w-full aspect-video bg-black">
+              <iframe
+                width="100%"
+                height="100%"
+                src={`https://www.youtube.com/embed/${day.youtubeVideoId}`}
+                title="YouTube video player"
+                frameBorder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                className="w-full h-full"
+              ></iframe>
+            </div>
+          )}
+
           {/* Content */}
           <div className="p-6 space-y-5">
             <div className="flex items-start gap-3">
