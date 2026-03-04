@@ -67,10 +67,10 @@ export const DayModal = ({ day, isCompleted, onClose, onComplete }: DayModalProp
 
             <button
               onClick={onClose}
-              className="absolute top-4 right-4 w-8 h-8 rounded-full bg-card/20 
+              className="absolute top-2 right-2 w-12 h-12 rounded-full bg-card/20 
                 hover:bg-card/40 transition-colors flex items-center justify-center text-card"
             >
-              <X className="w-5 h-5" />
+              <X className="w-6 h-6" />
             </button>
 
             <div className="relative">
@@ -90,9 +90,10 @@ export const DayModal = ({ day, isCompleted, onClose, onComplete }: DayModalProp
               <iframe
                 width="100%"
                 height="100%"
-                src={`https://www.youtube.com/embed/${day.youtubeVideoId}`}
+                src={`https://www.youtube-nocookie.com/embed/${day.youtubeVideoId}?origin=capacitor://localhost`}
                 title="YouTube video player"
                 frameBorder="0"
+                referrerPolicy="strict-origin-when-cross-origin"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
                 className="w-full h-full"
