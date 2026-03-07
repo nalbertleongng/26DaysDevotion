@@ -65,7 +65,7 @@ export const DayModal = ({ day, isCompleted, onClose, onComplete }: DayModalProp
         onClick={onClose}
       >
         <motion.div
-          className="bg-card rounded-3xl shadow-card max-w-lg w-full overflow-hidden"
+          className="bg-card rounded-3xl shadow-card max-w-lg w-full overflow-hidden flex flex-col max-h-[90dvh]"
           initial={{ scale: 0.8, opacity: 0, y: 50 }}
           animate={{ scale: 1, opacity: 1, y: 0 }}
           exit={{ scale: 0.8, opacity: 0, y: 50 }}
@@ -73,7 +73,7 @@ export const DayModal = ({ day, isCompleted, onClose, onComplete }: DayModalProp
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
-          <div className="bg-gradient-to-br from-primary to-secondary p-6 relative overflow-hidden">
+          <div className="bg-gradient-to-br from-primary to-secondary p-6 relative overflow-hidden shrink-0">
             <div className="absolute top-0 right-0 w-32 h-32 bg-card/10 rounded-full -translate-y-1/2 translate-x-1/2" />
             <div className="absolute bottom-0 left-0 w-20 h-20 bg-card/10 rounded-full translate-y-1/2 -translate-x-1/2" />
 
@@ -88,8 +88,10 @@ export const DayModal = ({ day, isCompleted, onClose, onComplete }: DayModalProp
             </div>
           </div>
 
-          {/* Video Section */}
-          {day.youtubeVideoId && (
+          {/* Scrollable Container */}
+          <div className="overflow-y-auto flex-1 w-full">
+            {/* Video Section */}
+            {day.youtubeVideoId && (
             isNative ? (
               /* Native: show thumbnail with play button, opens in external browser */
               <button
@@ -197,6 +199,7 @@ export const DayModal = ({ day, isCompleted, onClose, onComplete }: DayModalProp
                 </>
               )}
             </Button>
+          </div>
           </div>
         </motion.div>
       </motion.div>

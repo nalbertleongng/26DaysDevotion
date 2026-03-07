@@ -95,7 +95,7 @@ export const JourneyMap = () => {
 
 
   return (
-    <div className="relative w-full h-[100dvh] overflow-auto bg-background flex items-center justify-center scrollbar-hide">
+    <div className="relative w-full h-[100dvh] overflow-auto bg-background flex items-start lg:items-center justify-start xl:justify-center scrollbar-hide">
       {/* Scrollable Map Content */}
       <div
         ref={mapContainerRef}
