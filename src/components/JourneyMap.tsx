@@ -1,21 +1,17 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Info, ChevronLeft, ChevronRight, Map, Archive } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Map } from 'lucide-react';
 import journeyMapImage1 from '@/assets/journey-map.jpg';
 import journeyMapImage2 from '@/assets/journey-map-2.jpg';
 import { journeyDays, JourneyDay } from '@/data/journeyData';
 import { DayMarker } from './DayMarker';
 import { DayModal } from './DayModal';
-import { ProgressBar } from './ProgressBar';
 import { WelcomeScreen } from './WelcomeScreen';
 import { Button } from '@/components/ui/button';
-import { toast } from 'sonner';
-import { BackgroundMusic } from './BackgroundMusic';
 
 import { treasures, Treasure } from '@/data/treasureData';
 import { TreasureMarker } from './TreasureMarker';
 import { TreasureModal } from './TreasureModal';
-import { TreasureChestModal } from './TreasureChestModal';
 
 const mapImages = [journeyMapImage1, journeyMapImage2];
 
@@ -24,12 +20,10 @@ export const JourneyMap = () => {
   const [showWelcome, setShowWelcome] = useState(true);
   const [selectedDay, setSelectedDay] = useState<JourneyDay | null>(null);
   const [completedDays, setCompletedDays] = useState<number[]>([]);
-  const [showProgress, setShowProgress] = useState(false);
   const [currentMap, setCurrentMap] = useState<1 | 2>(1);
   const [localDays, setLocalDays] = useState<JourneyDay[]>(journeyDays);
   const [foundTreasures, setFoundTreasures] = useState<string[]>([]);
   const [selectedTreasure, setSelectedTreasure] = useState<Treasure | null>(null);
-  const [showTreasureChest, setShowTreasureChest] = useState(false);
   const mapContainerRef = useRef<HTMLDivElement>(null);
 
 
@@ -101,12 +95,14 @@ export const JourneyMap = () => {
 
 
   return (
-    <div className="relative w-full h-screen overflow-auto bg-background scrollbar-hide">
+    <div className="relative w-full h-[100dvh] overflow-auto bg-background flex items-center justify-center scrollbar-hide">
       {/* Scrollable Map Content */}
       <div
         ref={mapContainerRef}
-        className="relative min-w-[1240px] w-full aspect-video mx-auto overflow-hidden map-content-container"
-        style={{ height: 'max-content', minHeight: '100vh' }}
+        className="relative w-full min-w-[1240px] map-content-container"
+        style={{
+          aspectRatio: '4364 / 3088',
+        }}
       >
         {/* Map Image Layer */}
         <AnimatePresence mode="wait">
@@ -182,34 +178,13 @@ export const JourneyMap = () => {
           </h1>
           <p className="text-xs text-muted-foreground">26天靈命成長之旅</p>
         </div>
-
-        {/* Controls */}
-        <div className="flex gap-2 pointer-events-auto">
-          <Button
-            variant="outline"
-            size="icon"
-            className="rounded-xl bg-card/90 backdrop-blur-sm border-0 shadow-card"
-            onClick={() => setShowTreasureChest(true)}
-          >
-            <Archive className="w-5 h-5" />
-          </Button>
-          <Button
-            variant="outline"
-            size="icon"
-            className="rounded-xl bg-card/90 backdrop-blur-sm border-0 shadow-card"
-            onClick={() => setShowProgress(!showProgress)}
-          >
-            <Info className="w-5 h-5" />
-          </Button>
-          <BackgroundMusic />
-        </div>
       </motion.div>
 
-      {/* Map Navigation - Fixed to Screen */}
+      {/* Map Navigation - Left Arrow */}
       <motion.div
-        className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 flex items-center gap-3 pointer-events-none"
-        initial={{ y: 20, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
+        className="fixed left-4 top-1/2 -translate-y-1/2 z-40 pointer-events-none"
+        initial={{ x: -20, opacity: 0 }}
+        animate={{ x: 0, opacity: 1 }}
         transition={{ delay: 0.6 }}
       >
         <Button
@@ -221,7 +196,33 @@ export const JourneyMap = () => {
         >
           <ChevronLeft className="w-6 h-6" />
         </Button>
+      </motion.div>
 
+      {/* Map Navigation - Right Arrow */}
+      <motion.div
+        className="fixed right-4 top-1/2 -translate-y-1/2 z-40 pointer-events-none"
+        initial={{ x: 20, opacity: 0 }}
+        animate={{ x: 0, opacity: 1 }}
+        transition={{ delay: 0.6 }}
+      >
+        <Button
+          variant="outline"
+          size="icon"
+          className="rounded-full bg-card/90 backdrop-blur-sm border-0 shadow-card h-12 w-12 pointer-events-auto"
+          onClick={() => setCurrentMap(2)}
+          disabled={currentMap === 2}
+        >
+          <ChevronRight className="w-6 h-6" />
+        </Button>
+      </motion.div>
+
+      {/* Map Indicator - Bottom Center */}
+      <motion.div
+        className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 pointer-events-none"
+        initial={{ y: 20, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ delay: 0.6 }}
+      >
         <div className="bg-card/90 backdrop-blur-sm rounded-2xl px-5 py-3 shadow-card flex items-center gap-3 pointer-events-auto">
           <Map className="w-5 h-5 text-primary" />
           <div className="flex gap-2">
@@ -247,31 +248,9 @@ export const JourneyMap = () => {
             {currentMap === 1 ? '第1-14天' : '第15-26天'}
           </span>
         </div>
-
-        <Button
-          variant="outline"
-          size="icon"
-          className="rounded-full bg-card/90 backdrop-blur-sm border-0 shadow-card h-12 w-12 pointer-events-auto"
-          onClick={() => setCurrentMap(2)}
-          disabled={currentMap === 2}
-        >
-          <ChevronRight className="w-6 h-6" />
-        </Button>
       </motion.div>
 
-      {/* Progress Panel */}
-      <AnimatePresence>
-        {showProgress && (
-          <motion.div
-            className="fixed top-20 right-4 w-64 z-50 pointer-events-auto"
-            initial={{ x: 100, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            exit={{ x: 100, opacity: 0 }}
-          >
-            <ProgressBar completed={completedDays.length} total={26} />
-          </motion.div>
-        )}
-      </AnimatePresence>
+
 
       {/* Welcome Screen */}
       <AnimatePresence>
@@ -296,13 +275,7 @@ export const JourneyMap = () => {
         onClose={() => setSelectedTreasure(null)}
       />
 
-      {/* Treasure Chest (Collection) Modal */}
-      <TreasureChestModal
-        isOpen={showTreasureChest}
-        onClose={() => setShowTreasureChest(false)}
-        foundTreasures={foundTreasures}
-        allTreasures={treasures}
-      />
+
     </div>
 
   );

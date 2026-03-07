@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, BookOpen, MapPin, Check, ChevronRight, PenTool, RotateCcw } from 'lucide-react';
+import { X, BookOpen, MapPin, Check, ChevronRight, PenTool, RotateCcw, Play } from 'lucide-react';
 import { JourneyDay, journeyPhases } from '@/data/journeyData';
 import { Button } from '@/components/ui/button';
+import { Capacitor } from '@capacitor/core';
 
 interface DayModalProps {
   day: JourneyDay | null;
@@ -11,9 +12,20 @@ interface DayModalProps {
   onComplete: () => void;
 }
 
+const openYouTubeExternal = async (videoId: string) => {
+  const url = `https://www.youtube.com/watch?v=${videoId}`;
+  if (Capacitor.isNativePlatform()) {
+    const { Browser } = await import('@capacitor/browser');
+    await Browser.open({ url });
+  } else {
+    window.open(url, '_blank');
+  }
+};
+
 export const DayModal = ({ day, isCompleted, onClose, onComplete }: DayModalProps) => {
   const [note, setNote] = useState('');
   const [isFocused, setIsFocused] = useState(false);
+  const isNative = Capacitor.isNativePlatform();
 
   useEffect(() => {
     if (day) {
@@ -65,14 +77,6 @@ export const DayModal = ({ day, isCompleted, onClose, onComplete }: DayModalProp
             <div className="absolute top-0 right-0 w-32 h-32 bg-card/10 rounded-full -translate-y-1/2 translate-x-1/2" />
             <div className="absolute bottom-0 left-0 w-20 h-20 bg-card/10 rounded-full translate-y-1/2 -translate-x-1/2" />
 
-            <button
-              onClick={onClose}
-              className="absolute top-2 right-2 w-12 h-12 rounded-full bg-card/20 
-                hover:bg-card/40 transition-colors flex items-center justify-center text-card"
-            >
-              <X className="w-6 h-6" />
-            </button>
-
             <div className="relative">
               <span className="inline-block px-3 py-1 bg-card/20 rounded-full text-xs font-body text-card mb-2">
                 {phase.name} · {phase.range}
@@ -86,19 +90,43 @@ export const DayModal = ({ day, isCompleted, onClose, onComplete }: DayModalProp
 
           {/* Video Section */}
           {day.youtubeVideoId && (
-            <div className="w-full aspect-video bg-black">
-              <iframe
-                width="100%"
-                height="100%"
-                src={`https://www.youtube-nocookie.com/embed/${day.youtubeVideoId}?origin=capacitor://localhost`}
-                title="YouTube video player"
-                frameBorder="0"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                className="w-full h-full"
-              ></iframe>
-            </div>
+            isNative ? (
+              /* Native: show thumbnail with play button, opens in external browser */
+              <button
+                onClick={() => openYouTubeExternal(day.youtubeVideoId!)}
+                className="w-full aspect-video bg-black relative group cursor-pointer"
+              >
+                <img
+                  src={`https://img.youtube.com/vi/${day.youtubeVideoId}/hqdefault.jpg`}
+                  alt="YouTube video thumbnail"
+                  className="w-full h-full object-cover"
+                />
+                {/* Play button overlay */}
+                <div className="absolute inset-0 flex items-center justify-center bg-black/30 group-active:bg-black/50 transition-colors">
+                  <div className="w-16 h-16 rounded-full bg-red-600 flex items-center justify-center shadow-lg">
+                    <Play className="w-8 h-8 text-white ml-1" fill="white" />
+                  </div>
+                </div>
+                {/* "Open in YouTube" label */}
+                <div className="absolute bottom-2 right-2 bg-black/70 text-white text-xs px-2 py-1 rounded">
+                  在 YouTube 中觀看
+                </div>
+              </button>
+            ) : (
+              /* Web: standard YouTube embed */
+              <div className="w-full aspect-video bg-black">
+                <iframe
+                  width="100%"
+                  height="100%"
+                  src={`https://www.youtube.com/embed/${day.youtubeVideoId}?playsinline=1&rel=0`}
+                  title="YouTube video player"
+                  frameBorder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  className="w-full h-full"
+                ></iframe>
+              </div>
+            )
           )}
 
           {/* Content */}
