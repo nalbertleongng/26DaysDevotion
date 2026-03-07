@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Map } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Map, ZoomIn, ZoomOut, Maximize } from 'lucide-react';
+import { TransformWrapper, TransformComponent } from 'react-zoom-pan-pinch';
 import journeyMapImage1 from '@/assets/journey-map.jpg';
 import journeyMapImage2 from '@/assets/journey-map-2.jpg';
 import { journeyDays, JourneyDay } from '@/data/journeyData';
@@ -95,72 +96,109 @@ export const JourneyMap = () => {
 
 
   return (
-    <div className="relative w-full h-[100dvh] overflow-auto bg-background flex items-start lg:items-center justify-start xl:justify-center scrollbar-hide">
+    <div className="relative w-full h-[100dvh] overflow-hidden bg-background">
       {/* Scrollable Map Content */}
-      <div
-        ref={mapContainerRef}
-        className="relative w-full min-w-[1240px] map-content-container"
-        style={{
-          aspectRatio: '4364 / 3088',
-        }}
+      <TransformWrapper
+        initialScale={1}
+        minScale={0.5}
+        maxScale={4}
+        centerOnInit={true}
+        doubleClick={{ mode: 'zoomIn' }}
+        wheel={{ step: 0.1 }}
       >
-        {/* Map Image Layer */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={currentMap}
-            className="absolute inset-0"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <img
-              src={mapImages[currentMap - 1]}
-              alt={`26天靈命成長之旅地圖 - 第${currentMap}部分`}
-              className="w-full h-full object-contain bg-background"
-            />
-            {/* Overlay for better marker visibility */}
-            <div className="absolute inset-0 bg-background/5 pointer-events-none" />
-          </motion.div>
-        </AnimatePresence>
+        {({ zoomIn, zoomOut, resetTransform }) => (
+          <>
+            <TransformComponent wrapperStyle={{ width: "100%", height: "100%" }}>
+              <div
+                ref={mapContainerRef}
+                className="relative w-full min-w-[1240px] map-content-container"
+                style={{
+                  aspectRatio: '4364 / 3088',
+                }}
+              >
+                {/* Map Image Layer */}
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={currentMap}
+                    className="absolute inset-0"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.5 }}
+                  >
+                    <img
+                      src={mapImages[currentMap - 1]}
+                      alt={`26天靈命成長之旅地圖 - 第${currentMap}部分`}
+                      className="w-full h-full object-contain bg-background pointer-events-none"
+                    />
+                    {/* Overlay for better marker visibility */}
+                    <div className="absolute inset-0 bg-background/5 pointer-events-none" />
+                  </motion.div>
+                </AnimatePresence>
 
-        {/* Day Markers Layer */}
-        <div className="absolute inset-0 pointer-events-none">
-          <AnimatePresence mode="wait">
+                {/* Day Markers Layer */}
+                <div className="absolute inset-0 pointer-events-none">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={currentMap}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ delay: 0.3 }}
+                      className="absolute inset-0"
+                    >
+                      {currentMapDays.map((day) => (
+                        <div key={day.day} className="pointer-events-auto">
+                          <DayMarker
+                            day={day}
+                            isCompleted={completedDays.includes(day.day)}
+                            isActive={!completedDays.includes(day.day)}
+                            onClick={() => handleDayClick(day)}
+                          />
+                        </div>
+                      ))}
+
+                      {/* Treasure Markers */}
+                      {currentMapTreasures.map((treasure) => (
+                        <div key={treasure.id} className="pointer-events-auto">
+                          <TreasureMarker
+                            treasure={treasure}
+                            isFound={foundTreasures.includes(treasure.id)}
+                            onClick={() => handleTreasureClick(treasure)}
+                          />
+                        </div>
+                      ))}
+
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+              </div>
+            </TransformComponent>
+
+            {/* Zoom Controls (Top Right) */}
             <motion.div
-              key={currentMap}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ delay: 0.3 }}
-              className="absolute inset-0"
+              className="fixed top-20 right-4 flex flex-col gap-2 z-40 pointer-events-none"
+              initial={{ x: 20, opacity: 0 }}
+              animate={{ x: 0, opacity: 1 }}
+              transition={{ delay: 0.6 }}
             >
-              {currentMapDays.map((day) => (
-                <div key={day.day} className="pointer-events-auto">
-                  <DayMarker
-                    day={day}
-                    isCompleted={completedDays.includes(day.day)}
-                    isActive={!completedDays.includes(day.day)}
-                    onClick={() => handleDayClick(day)}
-                  />
-                </div>
-              ))}
-
-              {/* Treasure Markers */}
-              {currentMapTreasures.map((treasure) => (
-                <div key={treasure.id} className="pointer-events-auto">
-                  <TreasureMarker
-                    treasure={treasure}
-                    isFound={foundTreasures.includes(treasure.id)}
-                    onClick={() => handleTreasureClick(treasure)}
-                  />
-                </div>
-              ))}
-
+              <div className="bg-card/90 backdrop-blur-sm p-1.5 rounded-2xl shadow-card flex flex-col gap-1 pointer-events-auto">
+                <Button variant="ghost" size="icon" className="h-10 w-10 shrink-0" onClick={() => zoomIn()}>
+                  <ZoomIn className="w-5 h-5 text-foreground/80" />
+                </Button>
+                <div className="h-px bg-border/50 mx-2" />
+                <Button variant="ghost" size="icon" className="h-10 w-10 shrink-0" onClick={() => resetTransform()}>
+                  <Maximize className="w-4 h-4 text-foreground/80" />
+                </Button>
+                <div className="h-px bg-border/50 mx-2" />
+                <Button variant="ghost" size="icon" className="h-10 w-10 shrink-0" onClick={() => zoomOut()}>
+                  <ZoomOut className="w-5 h-5 text-foreground/80" />
+                </Button>
+              </div>
             </motion.div>
-          </AnimatePresence>
-        </div>
-      </div>
+          </>
+        )}
+      </TransformWrapper>
 
       {/* FIXED UI OVERLAYS */}
 
@@ -218,7 +256,7 @@ export const JourneyMap = () => {
 
       {/* Map Indicator - Bottom Center */}
       <motion.div
-        className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 pointer-events-none"
+        className="fixed bottom-8 left-1/2 -translate-x-1/2 z-40 pointer-events-none"
         initial={{ y: 20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.6 }}
