@@ -14,3 +14,11 @@ Object.defineProperty(window, 'matchMedia', {
     }),
 });
 
+// jsdom does not implement ResizeObserver, required by react-zoom-pan-pinch
+class ResizeObserverMock {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+}
+window.ResizeObserver = ResizeObserverMock as any;
+

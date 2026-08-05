@@ -77,6 +77,14 @@ export const DayModal = ({ day, isCompleted, onClose, onComplete }: DayModalProp
             <div className="absolute top-0 right-0 w-32 h-32 bg-card/10 rounded-full -translate-y-1/2 translate-x-1/2" />
             <div className="absolute bottom-0 left-0 w-20 h-20 bg-card/10 rounded-full translate-y-1/2 -translate-x-1/2" />
 
+            <button
+              onClick={onClose}
+              aria-label="關閉"
+              className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition-colors z-10"
+            >
+              <X className="w-4 h-4 text-card" />
+            </button>
+
             <div className="relative">
               <span className="inline-block px-3 py-1 bg-card/20 rounded-full text-xs font-body text-card mb-2">
                 {phase.name} · {phase.range}
