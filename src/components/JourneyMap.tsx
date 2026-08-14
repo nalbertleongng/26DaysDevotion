@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Map, ZoomIn, ZoomOut, Maximize } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Map, ZoomIn, ZoomOut, Maximize, RotateCcw } from 'lucide-react';
 import { TransformWrapper, TransformComponent } from 'react-zoom-pan-pinch';
 import journeyMapImage1 from '@/assets/journey-map.jpg';
 import journeyMapImage2 from '@/assets/journey-map-2.jpg';
@@ -8,6 +8,7 @@ import { journeyDays, JourneyDay } from '@/data/journeyData';
 import { DayMarker } from './DayMarker';
 import { DayModal } from './DayModal';
 import { WelcomeScreen } from './WelcomeScreen';
+import { ResetModal } from './ResetModal';
 import { Button } from '@/components/ui/button';
 
 import { treasures, Treasure } from '@/data/treasureData';
@@ -25,6 +26,7 @@ export const JourneyMap = () => {
   const [localDays, setLocalDays] = useState<JourneyDay[]>(journeyDays);
   const [foundTreasures, setFoundTreasures] = useState<string[]>([]);
   const [selectedTreasure, setSelectedTreasure] = useState<Treasure | null>(null);
+  const [showResetModal, setShowResetModal] = useState(false);
   const mapContainerRef = useRef<HTMLDivElement>(null);
 
 
@@ -62,6 +64,17 @@ export const JourneyMap = () => {
   const handleStart = () => {
     setShowWelcome(false);
     localStorage.setItem('journeyVisited', 'true');
+  };
+
+  const handleReset = () => {
+    localStorage.removeItem('journeyProgress');
+    localStorage.removeItem('journeyVisited');
+    localStorage.removeItem('foundTreasures');
+    localStorage.removeItem('journeyNotes');
+    setCompletedDays([]);
+    setFoundTreasures([]);
+    setShowWelcome(true);
+    setShowResetModal(false);
   };
 
   const handleDayClick = (day: JourneyDay) => {
@@ -194,6 +207,10 @@ export const JourneyMap = () => {
                 <Button variant="ghost" size="icon" className="h-10 w-10 shrink-0" onClick={() => zoomOut()}>
                   <ZoomOut className="w-5 h-5 text-foreground/80" />
                 </Button>
+                <div className="h-px bg-border/50 mx-2" />
+                <Button variant="ghost" size="icon" className="h-8 w-8 shrink-0" onClick={() => setShowResetModal(true)}>
+                  <RotateCcw className="w-4 h-4 text-muted-foreground/60 hover:text-red-400 transition-colors" />
+                </Button>
               </div>
             </motion.div>
           </>
@@ -311,6 +328,13 @@ export const JourneyMap = () => {
       <TreasureModal
         treasure={selectedTreasure}
         onClose={() => setSelectedTreasure(null)}
+      />
+
+      {/* Reset Modal */}
+      <ResetModal
+        isOpen={showResetModal}
+        onClose={() => setShowResetModal(false)}
+        onConfirm={handleReset}
       />
 
 
